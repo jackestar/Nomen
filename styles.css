@@ -1,53 +1,55 @@
-@import url('https://unpkg.com/@catppuccin/palette/css/catppuccin.css');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://unpkg.com/@catppuccin/palette/css/catppuccin.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
 * {
-    margin:0;
-    padding:0;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    background:var( --ctp-mocha-base);
-    color:var( --ctp-mocha-text);
-    font-family:montserrat;
-    width:100dvw;
-    height:100dvh;
-    overflow:hidden;
+    background: var(--ctp-mocha-base);
+    color: var(--ctp-mocha-text);
+    font-family: montserrat;
+    width: 100dvw;
+    height: 100dvh;
+    overflow: hidden;
 }
 
 div.workspaces {
-    display:flex;
-    width:100%;
-    height:100%;
+    display: flex;
+    width: 100%;
+    height: 100%;
 }
 
 div.workspaces aside {
-    height:100%;
-    background:var( --ctp-mocha-mantle);
-    padding:.25em;
+    height: 100%;
+    background: var(--ctp-mocha-mantle);
+    padding: 0.25em;
 }
 
 div.workspaces aside ul {
-    list-style:none;
-    padding-bottom:.2em;
-    border-bottom:.2em solid;
+    list-style: none;
+    padding-bottom: 0.2em;
+    border-bottom: 0.2em solid;
 }
 
 div.workspaces aside ul li {
-    padding:1em 1em;
-    margin:.2em 0;
-    text-align:center;
-    border-radius:1em;
+    padding: 1em 1em;
+    margin: 0.2em 0;
+    text-align: center;
+    border-radius: 1em;
+    cursor: pointer;
+    user-select: none;
 }
 
 div.workspaces aside ul li:hover {
-    background:var(--ctp-mocha-peach);
-    color:var( --ctp-mocha-mantle);
-    transition:.15s ease-in;
+    background: var(--ctp-mocha-peach);
+    color: var(--ctp-mocha-mantle);
+    transition: 0.15s ease-in;
 }
 
 div.contain {
-    width:100%;
+    width: 100%;
     overflow-y: scroll;
 }
 
@@ -56,27 +58,27 @@ div.contain {
 } */
 
 div.contain div.space {
-    display:flex;
-    margin:2em;
-    padding:1em;
-    border-radius:1em;
-    background:rgba(var(--ctp-mocha-overlay0-rgb) / 0.9);
+    display: flex;
+    margin: 2em;
+    padding: 1em;
+    border-radius: 1em;
+    background: rgba(var(--ctp-mocha-overlay0-rgb) / 0.9);
     justify-content: space-around;
     align-items: stretch;
     align-content: stretch;
     flex-wrap: wrap;
-    transition:.2s ease-out;
+    transition: 0.2s ease-out;
 }
 
 div.contain div.space:hover {
-    background:rgba(var(--ctp-mocha-overlay0-rgb) / 0.95);
-    transition:.2s ease-in;
+    background: rgba(var(--ctp-mocha-overlay0-rgb) / 0.95);
+    transition: 0.2s ease-in;
 }
 
 div.contain div.space > * {
-    background:rgba(var(--ctp-mocha-overlay1-rgb) / 0.95);
+    background: rgba(var(--ctp-mocha-overlay1-rgb) / 0.95);
     padding: 1em;
-    margin: .5em;
+    margin: 0.5em;
     border-radius: 1em;
     flex-grow: 1;
 }
@@ -87,40 +89,79 @@ div.contain div.space > h3 {
     flex-shrink: 1;
     flex-basis: 50%;
     align-self: flex-start;
+    text-align: center;
 }
 
 div.contain div.space div.code {
-    display:flex;
-    flex-direction: column;
+    display: flex;
+    /* flex-direction: column; */
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     flex: 2 1 50%;
 }
 
-div.contain div.space div.code input {
-    background:transparent;
-    border:none !important;
-    text-align: center;
+div.contain div.space div.code div.inputCont {
+    flex: 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    /* justify-content: space-around; */
+    /* align-items: center; */
+}
+
+div.contain div.space div.code input, .toleranceP {
+    color:  var(--ctp-mocha-crust);
     font-weight: 800;
-    font-size:2em;
+    font-size: 2em;
+    padding:.2em;
+    flex: 100%;
+    text-align: center;
+    background: transparent;
+    border: none !important;
 }
 
 div.contain div.space div.code input:focus {
-    background:transparent;
+    background: transparent;
     outline: none;
-    border:none !important;
+    border: none !important;
 }
 
 div.contain div.space div.code svg {
     min-width: 25dvw;
     min-height: 25dvh;
+    flex: 3 33%;
+}
+
+div.contain div.space div.code div:not(:has(svg)) {
+    flex: 3 10%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+}
+
+div.contain div.space div.code div.band p {
+    background: var(--ctp-latte-lavender);
+    border-radius: 1em;
+    width: 2em;
+    padding: 0.2em;
+    font-size: 3em;
+    cursor: pointer;
+    user-select: none;
 }
 
 div.contain div.space div {
     flex: 2 1 25%;
 }
 
-div.contain div.space div.code table{
+div.contain div.space div.code table td.thirdBand {
+    display: none;
+}
+
+div.contain div.space div.code.fiveBands table td.thirdBand {
+    display: table-cell;
+}
+
+div.contain div.space div.code table {
     width: 100%;
     border-spacing: 0;
     text-align: left;
@@ -128,7 +169,42 @@ div.contain div.space div.code table{
 
 div.contain div.space div.code table tr p {
     padding: 1em;
+    font-weight: 700;
+    text-shadow: -1px 0 var(--ctp-mocha-mantle), 0 1px var(--ctp-mocha-mantle),
+        1px 0 var(--ctp-mocha-mantle), 0 -1px var(--ctp-mocha-mantle);
 }
-div.contain div.space div.code table td:not(:first-child){
-    cursor:pointer;
+div.contain div.space div.code table td:not(:first-child) {
+    cursor: pointer;
+}
+div.contain div.space div.code table td.noSelect {
+    cursor: auto;
+}
+
+div.contain div.space div.comercial {
+    height: 100dvh;
+    overflow-y: scroll;
+}
+
+div.contain div.space div.comercial ul {
+    list-style: none;   
+}
+
+div.contain div.space div.comercial li.selected p {
+    background: var(--ctp-mocha-green);
+    color:  var(--ctp-mocha-crust);
+    margin-block: .5em;
+}
+
+div.contain div.space div.comercial ul p {
+    padding:.5em;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 1em;
+    transition:.1s ease-out;
+}
+
+div.contain div.space div.comercial ul p:hover {
+    background: var(--ctp-mocha-lavender);
+    color:  var(--ctp-mocha-crust);
+    transition:.2s ease-in;
 }

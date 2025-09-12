@@ -1,3 +1,6 @@
+let instanceCode;
+let instanceComercial;
+
 let config = {
     component: "R",
     type: "THT",
@@ -19,7 +22,7 @@ let getSvg = (bandNumber = 4) => {
             position = [4.7, 6.3, 7.9, 9.5];
             break;
     }
-    let svg_raw = `<svg
+    let svgRaw = `<svg
    width="15mm"
    height="3.2mm"
    viewBox="0 0 15 3.2"
@@ -59,12 +62,17 @@ ${position
     )
     .join("")}
 </svg>`;
-    return svg_raw;
+    return svgRaw;
 };
+
+const comercialValues = [
+    1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9,
+    4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1,
+];
 
 let values = {
     R: {
-        value: 1,
+        value: 220,
         tolerance: 1,
         bands: 5,
     },
@@ -85,7 +93,8 @@ let colors = {
                     return "black";
             }
         },
-        color: "#3c3c3c",
+        color: "#0A0A0D",
+        colorHC: "#3c3c3c",
         value: 0,
         multiplier: 1,
         tolerance: 0,
@@ -102,7 +111,8 @@ let colors = {
                     return "brown";
             }
         },
-        color: "#875A41",
+        color: "#80542F",
+        colorHC: "#875A41",
         value: 1,
         multiplier: 1e1,
         tolerance: 1,
@@ -119,7 +129,8 @@ let colors = {
                     return "red";
             }
         },
-        color: "#ab413d",
+        color: "#AB2524",
+        colorHC: "#ab413d",
         value: 2,
         multiplier: 1e2,
         tolerance: 2,
@@ -136,7 +147,8 @@ let colors = {
                     return "orange";
             }
         },
-        color: "#f67f43",
+        color: " #FA842B",
+        colorHC: "#f67f43",
         value: 3,
         multiplier: 1e3,
         tolerance: 0.05,
@@ -153,7 +165,8 @@ let colors = {
                     return "yellow";
             }
         },
-        color: "#f8b900",
+        color: "#F6B600",
+        colorHC: "#f8b900",
         value: 4,
         multiplier: 1e4,
         tolerance: 0.02,
@@ -170,7 +183,8 @@ let colors = {
                     return "green";
             }
         },
-        color: "#699e4b",
+        color: "#48A43F",
+        colorHC: "#699e4b",
         value: 5,
         multiplier: 1e5,
         tolerance: 0.5,
@@ -187,7 +201,8 @@ let colors = {
                     return "blue";
             }
         },
-        color: "#0083b4",
+        color: "#2874B2",
+        colorHC: "#0083b4",
         value: 6,
         multiplier: 1e6,
         tolerance: 0.25,
@@ -204,7 +219,8 @@ let colors = {
                     return "violet";
             }
         },
-        color: "#8072a1",
+        color: "#83639D",
+        colorHC: "#8072a1",
         value: 7,
         multiplier: 1e7,
         tolerance: 0.1,
@@ -221,7 +237,8 @@ let colors = {
                     return "gray";
             }
         },
-        color: "#828e94",
+        color: "#7E8B92",
+        colorHC: "#828e94",
         value: 8,
         multiplier: 1e8,
         tolerance: 0.01,
@@ -238,7 +255,8 @@ let colors = {
                     return "white";
             }
         },
-        color: "#e5dccb",
+        color: "#E3D9C6",
+        colorHC: "#e5dccb",
         value: 9,
         multiplier: 1e9,
         tolerance: 0,
@@ -255,7 +273,8 @@ let colors = {
                     return "gold";
             }
         },
-        color: "#ffc400",
+        color: "#E49E00",
+        colorHC: "#e6a222",
         value: -1,
         multiplier: 1e-1,
         tolerance: 5,
@@ -272,7 +291,8 @@ let colors = {
                     return "silver";
             }
         },
-        color: "#bbb",
+        color: "#8F999F",
+        colorHC: "#939ca2",
         value: -1,
         multiplier: 1e-2,
         tolerance: 10,
@@ -289,7 +309,8 @@ let colors = {
                     return "pink";
             }
         },
-        color: "#DAA5AC",
+        color: "#E1A6AD",
+        colorHC: "#DAA5AC",
         value: -1,
         multiplier: 1e-3,
         tolerance: 0,
@@ -317,6 +338,16 @@ document.addEventListener("DOMContentLoaded", (e) => {
         .querySelector("aside .selector-SMD")
         .addEventListener("click", (e) => update((type = "SMD")));
 
+    instanceCode = document.querySelector(".contain .resistance .code");
+    instanceComercial = document.querySelector(
+        ".contain .resistance .comercial"
+    );
+    instanceRedraw = {};
+
+    drawComercialTable(instanceComercial);
+    const colorArray = Object.entries(colors);
+    drawColorTable(instanceCode, colorArray);
+    instanceRedraw = instanceCode.querySelector(".svgContainer");
     redraw();
 });
 
@@ -348,7 +379,8 @@ let valueSimplified = (value) => {
         baseString = "K";
         value /= 1e3;
     }
-    return Math.floor(value) + baseString;
+    if (value == 0) return "0Ω";
+    return parseFloat(value.toFixed(2)) + baseString + "Ω";
 };
 
 let getValue = (value) => {
@@ -424,8 +456,7 @@ let getValue = (value) => {
         }
     }
 
-    // 4. Final conversion
-    // parseFloat handles standard numbers, leading decimals, and exponents (e.g., "1e-3")
+    // parseFloat handles standard numbers, leading decimals, and exponents
     const baseValue = parseFloat(numericPart);
 
     if (isNaN(baseValue)) {
@@ -435,7 +466,8 @@ let getValue = (value) => {
     return baseValue * multiplier;
 };
 
-let redraw = () => {
+let redraw = (instance = instanceRedraw, comercial = true) => {
+    updateComercialTable();
     // Color Code
 
     const colorArray = Object.entries(colors);
@@ -450,7 +482,7 @@ let redraw = () => {
         band.push(colorArray[chain[2] / 1]);
     }
     // Multiplier
-    const multiplier = chain.split("e")[1] / 1;
+    const multiplier = chain.split("e")[1] / 1 + (values.R.bands == 5 ? 0 : 1);
     band.push(
         colorArray[
             chain[0] === "0"
@@ -462,111 +494,273 @@ let redraw = () => {
     );
 
     // Tolerance
-    for (let colorIndx = 0; colorIndx < colorArray.length; colorIndx++) {
-        const color = colorArray[colorIndx];
-        if (color[1].tolerance == values.R.tolerance) {
-            band.push(color);
-            break;
+    if (values.R.bands > 3)
+        for (let colorIndx = 0; colorIndx < colorArray.length; colorIndx++) {
+            const color = colorArray[colorIndx];
+            if (color[1].tolerance == values.R.tolerance) {
+                band.push(color);
+                break;
+            }
         }
-    }
-
-    let instance = document.querySelector(".contain .resistance .code");
-    instance.innerHTML = "";
-
-    let placeholder = document.createElement("input");
-    placeholder.type = "text";
-    placeholder.value = valueSimplified(values.R.value);
-    let updateValue = e => {
-        values.R.value = getValue(placeholder.value);
-        redraw();
-    }
-    placeholder.oninput = updateValue;
-    placeholder.onchange = updateValue;
-    instance.appendChild(placeholder);
 
     // SVG
-    instance.insertAdjacentHTML("beforeend", getSvg(values.R.bands));
-    let svg = document.querySelector(".contain .resistance .code svg");
-    console.log(band);
+    instance.innerHTML = getSvg(values.R.bands);
+    let svg = instance.querySelector("svg");
     band.forEach((a, i) => {
         svg.querySelector(`rect#band${i + 1}`).style.fill = a[1].color;
     });
 
     svg.querySelector("rect#base").style.fill =
-        values.R.tolerance == 1 ? "#7BC6B8" : "#d9b578";
+        values.R.tolerance == 1 && values.R.bands == 5 ? "#7BC6B8" : "#d9b578";
+};
+
+let UpdateInput = (instance = instanceCode) => {
+    document.getElementById("inputR").value = valueSimplified(values.R.value);
+};
+
+let drawColorTable = (instance, colorArray) => {
+    let svgContainer;
+    instance.innerHTML = "";
+
+    let isBandHide = () => {
+        if (values.R.bands == 5) instance.classList.add("fiveBands");
+        else instance.classList.remove("fiveBands");
+    };
+    let inputCont = document.createElement("div");
+    inputCont.classList.add("inputCont")
+    let placeholder = document.createElement("input");
+    placeholder.type = "text";
+    placeholder.value = valueSimplified(values.R.value);
+    let updateValue = (e) => {
+        const evaluate = getValue(placeholder.value);
+        if (isNaN(evaluate)) {
+            values.R.value = 1000;
+            // error handler
+        } else values.R.value = evaluate;
+        redraw();
+        
+    };
+    placeholder.oninput = updateValue;
+    placeholder.onchange = (e) => {
+        placeholder.value = valueSimplified(values.R.value);
+    };
+    placeholder.id = "inputR";
+    inputCont.appendChild(placeholder);
+
+    toleranceP = document.createElement("p")
+    toleranceP.classList.add("toleranceP")
+    toleranceP.innerText = `±${values.R.tolerance}%`
+    inputCont.appendChild(toleranceP);
+
+    instance.appendChild(inputCont);
+
+    let bandRemove = document.createElement("div");
+    bandRemove.title = "Remove Band";
+    bandRemove.classList.add("bandRemove");
+    bandRemove.classList.add("band");
+    bandRemove.addEventListener("click", (e) => {
+        if (values.R.bands > 3) values.R.bands--;
+        isBandHide();
+        redraw();
+    });
+    let bandRemoveP = document.createElement("p");
+    bandRemoveP.innerText = "-";
+    bandRemove.appendChild(bandRemoveP);
+    instance.appendChild(bandRemove);
+
+    svgContainer = document.createElement("div");
+    svgContainer.classList.add("svgContainer");
+    instance.appendChild(svgContainer);
+
+    let bandAdd = document.createElement("div");
+    bandAdd.title = "Add Band";
+    bandAdd.classList.add("bandAdd");
+    bandAdd.classList.add("band");
+    bandAdd.addEventListener("click", (e) => {
+        if (values.R.bands < 5) values.R.bands++;
+        isBandHide();
+        redraw();
+    });
+    let bandAddP = document.createElement("p");
+    bandAddP.innerText = "+";
+    bandAdd.appendChild(bandAddP);
+    instance.appendChild(bandAdd);
 
     // Table
     let table = document.createElement("table");
     for (const [k, value] of colorArray) {
         let tr = document.createElement("tr");
         tr.style.background = value.color;
-        let td_name = document.createElement("td");
-        let p_name = document.createElement("p");
-        p_name.innerText = value.name(config.lang);
+        let tdName = document.createElement("td");
+        let pName = document.createElement("p");
+        pName.innerText = value.name(config.lang);
 
-        td_name.appendChild(p_name);
-        tr.appendChild(td_name);
+        tdName.appendChild(pName);
+        tr.appendChild(tdName);
 
-        let td_value = document.createElement("td");
-        td_value.classList.add("tdValue");
-        let p_value = document.createElement("p");
-        if (value.value >= 0) p_value.innerText = value.value;
+        let tdValue = document.createElement("td");
+        tdValue.classList.add("tdValue");
+        let pValue = document.createElement("p");
+        if (value.value >= 0) {
+            pValue.innerText = value.value;
+        } else {
+            tdValue.classList.add("noSelect");
+        }
+        tdValue.appendChild(pValue);
+        let tdValue2 = tdValue.cloneNode(true);
 
-        td_value.appendChild(p_value);
-        td_value.addEventListener("click", (e) => {
-            split_chain = chain.split("");
-            split_chain[0] = value.value;
-            values.R.value = split_chain.join("") / 100;
-            redraw();
-        });
-        tr.appendChild(td_value);
-        td_value2 = td_value.cloneNode(true);
-        td_value2.addEventListener("click", (e) => {
-            split_chain = chain.split("");
-            split_chain[1] = value.value;
-            values.R.value = split_chain.join("") / 100;
-            redraw();
-        });
-        tr.appendChild(td_value2);
-        if (values.R.bands > 4) {
-            td_value3 = td_value.cloneNode(true);
-            td_value3.addEventListener("click", (e) => {
-                split_chain = chain.split("");
-                split_chain[2] = value.value;
-                values.R.value = split_chain.join("") / 100;
+        if (value.value >= 0) {
+            tdValue.addEventListener("click", (e) => {
+                let chain = values.R.value.toExponential(2).replace(".", "");
+                splitChain = chain.split("");
+                splitChain[0] = value.value;
+                values.R.value = splitChain.join("") / 100;
                 redraw();
+                placeholder.value = valueSimplified(values.R.value);
             });
-            tr.appendChild(td_value3);
+            tdValue2.addEventListener("click", (e) => {
+                let chain = values.R.value.toExponential(2).replace(".", "");
+                splitChain = chain.split("");
+                splitChain[1] = value.value;
+                values.R.value = splitChain.join("") / 100;
+                redraw();
+                placeholder.value = valueSimplified(values.R.value);
+            });
+        } else {
         }
 
-        let td_multiplier = document.createElement("td");
-        let p_multiplier = document.createElement("p");
-        p_multiplier.innerText = value.multiplier;
-        p_multiplier.addEventListener("click", (e) => {
-            split_chain = chain.split("e");
-            const exponent = value.multiplier.toExponential().split("e")[1];
-            split_chain[1] = "e" + exponent;
-            values.R.value = split_chain.join("") / 1;
+        tr.appendChild(tdValue);
+        tr.appendChild(tdValue2);
+        if (values.R.bands > 4) {
+            tdValue3 = tdValue.cloneNode(true);
+            tdValue3.classList.add("thirdBand");
+            if (value.value >= 0)
+                tdValue3.addEventListener("click", (e) => {
+                    let chain = values.R.value
+                        .toExponential(2)
+                        .replace(".", "");
+                    splitChain = chain.split("");
+                    splitChain[2] = value.value;
+                    values.R.value = splitChain.join("") / 100;
+                    redraw();
+                    placeholder.value = valueSimplified(values.R.value);
+                });
+            else {
+                // tdValue3.classList.add("noSelect")
+            }
+            tr.appendChild(tdValue3);
+        }
+
+        let tdMultiplier = document.createElement("td");
+        let pMultiplier = document.createElement("p");
+        pMultiplier.innerText = value.multiplier;
+        pMultiplier.addEventListener("click", (e) => {
+            let chain = values.R.value.toExponential(2).replace(".", "");
+            splitChain = chain.split("e");
+            const exponent =
+                value.multiplier.toExponential().split("e")[1] / 1 +
+                (values.R.bands == 5 ? 0 : -1);
+            splitChain[1] = "e" + exponent;
+            values.R.value = splitChain.join("") / 1;
             redraw();
+            placeholder.value = valueSimplified(values.R.value);
         });
 
-        td_multiplier.appendChild(p_multiplier);
-        tr.appendChild(td_multiplier);
+        tdMultiplier.appendChild(pMultiplier);
+        tr.appendChild(tdMultiplier);
 
         if (values.R.bands > 3) {
-            let td_tolerance = document.createElement("td");
-            let p_tolerance = document.createElement("p");
-            p_tolerance.innerText =
+            let tdTolerance = document.createElement("td");
+            let pTolerance = document.createElement("p");
+            pTolerance.innerText =
                 value.tolerance > 0 ? `±${value.tolerance}%` : "";
 
-            td_tolerance.appendChild(p_tolerance);
-            td_tolerance.addEventListener("click", (e) => {
-                values.R.tolerance = value.tolerance;
-                redraw();
-            });
-            tr.appendChild(td_tolerance);
+            tdTolerance.appendChild(pTolerance);
+            if (value.tolerance > 0)
+                tdTolerance.addEventListener("click", (e) => {
+                    values.R.tolerance = value.tolerance;
+                    toleranceP.innerText = `±${value.tolerance}%`;
+                    redraw();
+                });
+            else tdTolerance.classList.add("noSelect");
+            tr.appendChild(tdTolerance);
         }
         table.appendChild(tr);
     }
     instance.appendChild(table);
+    isBandHide();
+};
+
+let getTarget = (base) => {
+    return base.reduce((closest, current) => {
+        const currentDiff = Math.abs(current - values.R.value);
+        const closestDiff = Math.abs(closest - values.R.value);
+        return currentDiff < closestDiff ? current : closest;
+    });
+};
+
+scrollElement = {};
+
+let updateComercialTable = (instance = instanceComercial) => {
+    base = Object.values(instance.childNodes[0].childNodes);
+    let scrollElementNew = base.reduce((closest, current) => {
+        const currentDiff = Math.abs(
+            getValue(current.innerText) - values.R.value
+        );
+        const closestDiff = Math.abs(
+            getValue(closest.innerText) - values.R.value
+        );
+        return currentDiff < closestDiff ? current : closest;
+    });
+
+    if (scrollElement.innerHTML!=scrollElementNew.innerHTML)
+        selElement(values.R.value,scrollElementNew)
+    
+    instance.scrollTop = -instance.clientHeight / 2 + scrollElementNew.offsetTop;
+};
+
+let selElement = (e, li) => {
+    values.R.value = e;
+    li.classList.add("selected");
+    scrollElement.classList.remove("selected");
+    scrollElement = li;
+};
+
+let drawComercialTable = (instance = instanceComercial) => {
+    let list = document.createElement("ul");
+    let base = [];
+
+    [
+        1e9, 1e8, 1e7, 1e6, 1e5, 1e4, 1e3, 1e2, 1e1, 1, 1e-1, 1e-2, 1e-3, 1e-4,
+        1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10,
+    ].map((e) => {
+        base.push(comercialValues.map((i) => e * i).reverse());
+    });
+    base.push(0);
+    base = base.flat();
+
+    scrollElement = {};
+
+    let target = getTarget(base);
+
+    base.forEach((e) => {
+        let li = document.createElement("li");
+        let p = document.createElement("p");
+        p.innerHTML = valueSimplified(e);
+        li.appendChild(p);
+        li.addEventListener("click", (i) => {
+            selElement(e, li);
+            UpdateInput();
+            redraw();
+        });
+        if (e == target) {
+            li.classList.add("selected");
+            scrollElement = li;
+        }
+
+        list.appendChild(li);
+    });
+
+    instance.appendChild(list);
+    instance.scrollTop = -instance.clientHeight / 2 + scrollElement.offsetTop;
 };
