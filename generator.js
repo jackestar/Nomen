@@ -1,28 +1,43 @@
-let instanceCode;
-let instanceComercial;
+"use strict";
 
-let config = {
-    component: "R",
-    type: "THT",
+let instanceCode;
+let instanceCommercial;
+let instanceRedraw;
+
+const config = {
+    component: 'R',
+    type: 'THT',
 };
 
-let getSvg = (bandNumber = 4) => {
-    let position = [];
+const getSvg = (bandNumber = 4) => {
+    const positions = [];
     switch (bandNumber) {
         case 3:
-            position = [5.5, 7.1, 8.7];
+            positions.push(5.5, 7.1, 8.7);
             break;
         case 4:
-            position = [4.7, 6.3, 7.9, 9.5];
+            positions.push(4.7, 6.3, 7.9, 9.5);
             break;
         case 5:
-            position = [3.9, 5.5, 7.1, 8.7, 10.3];
+            positions.push(3.9, 5.5, 7.1, 8.7, 10.3);
             break;
         default:
-            position = [4.7, 6.3, 7.9, 9.5];
+            positions.push(4.7, 6.3, 7.9, 9.5);
             break;
     }
-    let svgRaw = `<svg
+    const bandsSvg = positions
+        .map(
+            (a, i) =>
+                `<rect
+     style="fill:#ff0000;fill-opacity:1;stroke:none;stroke-width:0.357771;paint-order:markers stroke fill"
+     id="band${i + 1}"
+     width="0.8"
+     height="3.2"
+     x="${a}"
+     y="0" />`
+        )
+        .join("");
+    const svgRaw = `<svg
    width="15mm"
    height="3.2mm"
    viewBox="0 0 15 3.2"
@@ -49,28 +64,17 @@ let getSvg = (bandNumber = 4) => {
      height="0.5"
      x="0"
      y="1.35" />
-${position
-    .map(
-        (a, i) =>
-            `<rect
-     style="fill:#ff0000;fill-opacity:1;stroke:none;stroke-width:0.357771;paint-order:markers stroke fill"
-     id="band${i + 1}"
-     width="0.8"
-     height="3.2"
-     x="${a}"
-     y="0" />`
-    )
-    .join("")}
+${bandsSvg}
 </svg>`;
     return svgRaw;
 };
 
-const comercialValues = [
+const commercialValues = [
     1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9,
     4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1,
 ];
 
-let values = {
+const values = {
     R: {
         value: 220,
         tolerance: 1,
@@ -86,19 +90,19 @@ let values = {
         tolerance: 1,
         bands: 5,
     },
-    lang: "eng",
+    lang: 'eng',
 };
 
 let colors = {
     black: {
         name: (lang) => {
-            switch ((lang = "eng")) {
-                case "eng":
-                    return "black";
-                case "esp":
-                    return "black";
+            switch (lang) {
+                case 'eng':
+                    return 'black';
+                case 'esp':
+                    return 'black';
                 default:
-                    return "black";
+                    return 'black';
             }
         },
         color: "#0A0A0D",
@@ -110,13 +114,13 @@ let colors = {
     },
     brown: {
         name: (lang) => {
-            switch ((lang = "eng")) {
-                case "eng":
-                    return "brown";
-                case "esp":
-                    return "marron";
+            switch (lang) {
+                case 'eng':
+                    return 'brown';
+                case 'esp':
+                    return 'marron';
                 default:
-                    return "brown";
+                    return 'brown';
             }
         },
         color: "#80542F",
@@ -128,13 +132,13 @@ let colors = {
     },
     red: {
         name: (lang) => {
-            switch ((lang = "eng")) {
-                case "eng":
-                    return "red";
-                case "esp":
-                    return "rojo";
+            switch (lang) {
+                case 'eng':
+                    return 'red';
+                case 'esp':
+                    return 'rojo';
                 default:
-                    return "red";
+                    return 'red';
             }
         },
         color: "#AB2524",
@@ -146,16 +150,16 @@ let colors = {
     },
     orange: {
         name: (lang) => {
-            switch ((lang = "eng")) {
-                case "eng":
-                    return "orange";
-                case "esp":
-                    return "naranja";
+            switch (lang) {
+                case 'eng':
+                    return 'orange';
+                case 'esp':
+                    return 'naranja';
                 default:
-                    return "orange";
+                    return 'orange';
             }
         },
-        color: " #FA842B",
+        color: '#FA842B',
         colorHC: "#f67f43",
         value: 3,
         multiplier: 1e3,
@@ -218,13 +222,13 @@ let colors = {
     },
     violet: {
         name: (lang) => {
-            switch ((lang = "eng")) {
-                case "eng":
-                    return "violet";
-                case "esp":
-                    return "morado";
+            switch (lang) {
+                case 'eng':
+                    return 'violet';
+                case 'esp':
+                    return 'morado';
                 default:
-                    return "violet";
+                    return 'violet';
             }
         },
         color: "#83639D",
@@ -308,60 +312,55 @@ let colors = {
     },
     pink: {
         name: (lang) => {
-            switch ((lang = "eng")) {
-                case "eng":
-                    return "pink";
-                case "esp":
-                    return "rosado";
+            switch (lang) {
+                case 'eng':
+                    return 'pink';
+                case 'esp':
+                    return 'rosado';
                 default:
-                    return "pink";
+                    return 'pink';
             }
         },
-        color: "#E1A6AD",
-        colorHC: "#DAA5AC",
+        color: '#E1A6AD',
+        colorHC: '#DAA5AC',
         value: -1,
         multiplier: 1e-3,
         tolerance: 0,
-        letter: "X",
+        letter: 'X',
     },
 };
 
 const colorsAmount = Object.keys(colors);
 
-document.addEventListener("DOMContentLoaded", (e) => {
-    document
-        .querySelector("aside .selector-R")
-        .addEventListener("click", (e) => update((component = "R")));
-    document
-        .querySelector("aside .selector-L")
-        .addEventListener("click", (e) => update((component = "L")));
-    document
-        .querySelector("aside .selector-C")
-        .addEventListener("click", (e) => update((component = "C")));
+document.addEventListener('DOMContentLoaded', () => {
+    const selR = document.querySelector('aside .selector-R');
+    const selL = document.querySelector('aside .selector-L');
+    const selC = document.querySelector('aside .selector-C');
 
-    document
-        .querySelector("aside .selector-THT")
-        .addEventListener("click", (e) => update((type = "THT")));
-    document
-        .querySelector("aside .selector-SMD")
-        .addEventListener("click", (e) => update((type = "SMD")));
+    const selTHT = document.querySelector('aside .selector-THT');
+    const selSMD = document.querySelector('aside .selector-SMD');
 
-    instanceCode = document.querySelector(".contain .resistance .code");
-    instanceComercial = document.querySelector(
-        ".contain .resistance .comercial"
-    );
+    if (selR) selR.addEventListener('click', () => update('R'));
+    if (selL) selL.addEventListener('click', () => update('L'));
+    if (selC) selC.addEventListener('click', () => update('C'));
+
+    if (selTHT) selTHT.addEventListener('click', () => update(undefined, 'THT'));
+    if (selSMD) selSMD.addEventListener('click', () => update(undefined, 'SMD'));
+
+    instanceCode = document.querySelector('.contain .resistance .code');
+    instanceCommercial = document.querySelector('.contain .resistance .comercial');
     instanceRedraw = {};
 
-    drawComercialTable(instanceComercial);
+    drawComercialTable(instanceCommercial);
     const colorArray = Object.entries(colors);
     drawColorTable(instanceCode, colorArray);
-    instanceRedraw = instanceCode.querySelector(".svgContainer");
-    redraw();
+    instanceRedraw = instanceCode ? instanceCode.querySelector('.svgContainer') : null;
+    if (instanceRedraw) redraw();
 });
 
-let update = (component = "R", type = "THT") => {
-    config.component = component;
-    config.type = type;
+let update = (component = undefined, type = undefined) => {
+    if (component) config.component = component;
+    if (type) config.type = type;
 
     redraw();
 };
@@ -474,7 +473,7 @@ let getValue = (value) => {
     return baseValue * multiplier;
 };
 
-let redraw = (instance = instanceRedraw, comercial = true) => {
+let redraw = (instance = instanceRedraw) => {
     updateComercialTable();
     // Color Code
 
@@ -513,17 +512,19 @@ let redraw = (instance = instanceRedraw, comercial = true) => {
 
     // SVG
     instance.innerHTML = getSvg(values.R.bands);
-    let svg = instance.querySelector("svg");
+    const svg = instance.querySelector('svg');
     band.forEach((a, i) => {
-        svg.querySelector(`rect#band${i + 1}`).style.fill = a[1].color;
+        const rect = svg.querySelector(`rect#band${i + 1}`);
+        if (rect) rect.style.fill = a[1].color;
     });
 
-    svg.querySelector("rect#base").style.fill =
-        values.R.tolerance == 1 && values.R.bands == 5 ? "#7BC6B8" : "#d9b578";
+    const baseRect = svg.querySelector('rect#base');
+    if (baseRect) baseRect.style.fill = values.R.tolerance == 1 && values.R.bands == 5 ? '#7BC6B8' : '#d9b578';
 };
 
-let UpdateInput = (instance = instanceCode) => {
-    document.getElementById("inputR").value = valueSimplified(values.R.value);
+let updateInput = () => {
+    const input = document.getElementById('inputR');
+    if (input) input.value = valueSimplified(values.R.value);
 };
 
 let drawColorTable = (instance, colorArray) => {
@@ -554,7 +555,7 @@ let drawColorTable = (instance, colorArray) => {
     placeholder.id = "inputR";
     inputCont.appendChild(placeholder);
 
-    toleranceP = document.createElement("p");
+    let toleranceP = document.createElement("p");
     toleranceP.classList.add("toleranceP");
     toleranceP.innerText = `±${values.R.tolerance}%`;
     inputCont.appendChild(toleranceP);
@@ -623,7 +624,7 @@ let drawColorTable = (instance, colorArray) => {
         if (value.value >= 0) {
             tdValue.addEventListener("click", (e) => {
                 let chain = values.R.value.toExponential(2).replace(".", "");
-                splitChain = chain.split("");
+                let splitChain = chain.split("");
                 splitChain[0] = value.value;
                 values.R.value = splitChain.join("") / 100;
                 redraw();
@@ -631,7 +632,7 @@ let drawColorTable = (instance, colorArray) => {
             });
             tdValue2.addEventListener("click", (e) => {
                 let chain = values.R.value.toExponential(2).replace(".", "");
-                splitChain = chain.split("");
+                let splitChain = chain.split("");
                 splitChain[1] = value.value;
                 values.R.value = splitChain.join("") / 100;
                 redraw();
@@ -643,14 +644,14 @@ let drawColorTable = (instance, colorArray) => {
         tr.appendChild(tdValue);
         tr.appendChild(tdValue2);
         if (values.R.bands > 4) {
-            tdValue3 = tdValue.cloneNode(true);
+            let tdValue3 = tdValue.cloneNode(true);
             tdValue3.classList.add("thirdBand");
             if (value.value >= 0)
                 tdValue3.addEventListener("click", (e) => {
                     let chain = values.R.value
                         .toExponential(2)
                         .replace(".", "");
-                    splitChain = chain.split("");
+                    let splitChain = chain.split("");
                     splitChain[2] = value.value;
                     values.R.value = splitChain.join("") / 100;
                     redraw();
@@ -667,7 +668,7 @@ let drawColorTable = (instance, colorArray) => {
         pMultiplier.innerText = value.multiplier;
         pMultiplier.addEventListener("click", (e) => {
             let chain = values.R.value.toExponential(2).replace(".", "");
-            splitChain = chain.split("e");
+            let splitChain = chain.split("e");
             const exponent =
                 value.multiplier.toExponential().split("e")[1] / 1 +
                 (values.R.bands == 5 ? 0 : -1);
@@ -711,63 +712,59 @@ let getTarget = (base) => {
     });
 };
 
-scrollElement = {};
+let scrollElement = null;
 
-let updateComercialTable = (instance = instanceComercial) => {
-    base = Object.values(instance.childNodes[0].childNodes);
-    let scrollElementNew = base.reduce((closest, current) => {
-        const currentDiff = Math.abs(
-            getValue(current.innerText) - values.R.value
-        );
-        const closestDiff = Math.abs(
-            getValue(closest.innerText) - values.R.value
-        );
+let updateComercialTable = (instance = instanceCommercial) => {
+    if (!instance) return;
+    const base = Array.from(instance.childNodes[0].childNodes);
+    const scrollElementNew = base.reduce((closest, current) => {
+        const currentDiff = Math.abs(getValue(current.innerText) - values.R.value);
+        const closestDiff = Math.abs(getValue(closest.innerText) - values.R.value);
         return currentDiff < closestDiff ? current : closest;
     });
 
-    if (scrollElement.innerHTML != scrollElementNew.innerHTML)
-        selElement(values.R.value, scrollElementNew);
+    if (!scrollElement || scrollElement.innerHTML !== scrollElementNew.innerHTML) selElement(values.R.value, scrollElementNew);
 
-    instance.scrollTop =
-        -instance.clientHeight / 2 + scrollElementNew.offsetTop;
+    instance.scrollTop = -instance.clientHeight / 2 + scrollElementNew.offsetTop;
 };
 
 let selElement = (e, li) => {
     values.R.value = e;
-    li.classList.add("selected");
-    scrollElement.classList.remove("selected");
+    li.classList.add('selected');
+    if (scrollElement) scrollElement.classList.remove('selected');
     scrollElement = li;
 };
 
-let drawComercialTable = (instance = instanceComercial) => {
-    let list = document.createElement("ul");
+let drawComercialTable = (instance = instanceCommercial) => {
+    if (!instance) return;
+    let list = document.createElement('ul');
     let base = [];
 
     [
         1e11, 1e10, 1e9, 1e8, 1e7, 1e6, 1e5, 1e4, 1e3, 1e2, 1e1, 1, 1e-1, 1e-2,
         1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10,
-    ].map((e) => {
-        base.push(comercialValues.map((i) => e * i).reverse());
+    ].forEach((e) => {
+        base.push(commercialValues.map((i) => e * i).reverse());
     });
     base.push(0);
     base = base.flat();
 
-    scrollElement = {};
+    scrollElement = null;
 
     let target = getTarget(base);
 
     base.forEach((e) => {
-        let li = document.createElement("li");
-        let p = document.createElement("p");
+        let li = document.createElement('li');
+        let p = document.createElement('p');
         p.innerHTML = valueSimplified(e);
         li.appendChild(p);
-        li.addEventListener("click", (i) => {
+        li.addEventListener('click', () => {
             selElement(e, li);
-            UpdateInput();
+            updateInput();
             redraw();
         });
         if (e == target) {
-            li.classList.add("selected");
+            li.classList.add('selected');
             scrollElement = li;
         }
 
@@ -775,5 +772,5 @@ let drawComercialTable = (instance = instanceComercial) => {
     });
 
     instance.appendChild(list);
-    instance.scrollTop = -instance.clientHeight / 2 + scrollElement.offsetTop;
+    instance.scrollTop = -instance.clientHeight / 2 + (scrollElement ? scrollElement.offsetTop : 0);
 };
