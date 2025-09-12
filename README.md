@@ -3,7 +3,7 @@
 Interactive interface to read electronic components
 
 
-[link](https://jackestardev.netlify.app/proyects/nomen/)
+[link](https://jackestar.netlify.app/proyects/nomen/)
 
 ## TODO
 
@@ -13,6 +13,7 @@ Interactive interface to read electronic components
 * Translations
 * Better readme
 * PWA
+* Comertial values from inventary
 
 ## Maybe
 * zener diodes

@@ -76,8 +76,16 @@ let values = {
         tolerance: 1,
         bands: 5,
     },
-    L: 1e-3,
-    C: 1e-6,
+    L: {
+        value: 1e-3,
+        tolerance: 1,
+        bands: 5,
+    },
+    C: {
+        value: 1e-6,
+        tolerance: 1,
+        bands: 5,
+    },
     lang: "eng",
 };
 
@@ -527,7 +535,7 @@ let drawColorTable = (instance, colorArray) => {
         else instance.classList.remove("fiveBands");
     };
     let inputCont = document.createElement("div");
-    inputCont.classList.add("inputCont")
+    inputCont.classList.add("inputCont");
     let placeholder = document.createElement("input");
     placeholder.type = "text";
     placeholder.value = valueSimplified(values.R.value);
@@ -538,7 +546,6 @@ let drawColorTable = (instance, colorArray) => {
             // error handler
         } else values.R.value = evaluate;
         redraw();
-        
     };
     placeholder.oninput = updateValue;
     placeholder.onchange = (e) => {
@@ -547,9 +554,9 @@ let drawColorTable = (instance, colorArray) => {
     placeholder.id = "inputR";
     inputCont.appendChild(placeholder);
 
-    toleranceP = document.createElement("p")
-    toleranceP.classList.add("toleranceP")
-    toleranceP.innerText = `±${values.R.tolerance}%`
+    toleranceP = document.createElement("p");
+    toleranceP.classList.add("toleranceP");
+    toleranceP.innerText = `±${values.R.tolerance}%`;
     inputCont.appendChild(toleranceP);
 
     instance.appendChild(inputCont);
@@ -560,6 +567,8 @@ let drawColorTable = (instance, colorArray) => {
     bandRemove.classList.add("band");
     bandRemove.addEventListener("click", (e) => {
         if (values.R.bands > 3) values.R.bands--;
+        if (values.R.bands == 3) values.R.tolerance = 20;
+        toleranceP.innerText = `±${values.R.tolerance}%`;
         isBandHide();
         redraw();
     });
@@ -578,6 +587,8 @@ let drawColorTable = (instance, colorArray) => {
     bandAdd.classList.add("band");
     bandAdd.addEventListener("click", (e) => {
         if (values.R.bands < 5) values.R.bands++;
+        if (values.R.bands == 4) values.R.tolerance = 5;
+        toleranceP.innerText = `±${values.R.tolerance}%`;
         isBandHide();
         redraw();
     });
@@ -679,7 +690,8 @@ let drawColorTable = (instance, colorArray) => {
             if (value.tolerance > 0)
                 tdTolerance.addEventListener("click", (e) => {
                     values.R.tolerance = value.tolerance;
-                    toleranceP.innerText = `±${value.tolerance}%`;
+                    toleranceP.innerText =
+                        values.R.bands > 3 ? `±${value.tolerance}%` : "±20%";
                     redraw();
                 });
             else tdTolerance.classList.add("noSelect");
@@ -713,10 +725,11 @@ let updateComercialTable = (instance = instanceComercial) => {
         return currentDiff < closestDiff ? current : closest;
     });
 
-    if (scrollElement.innerHTML!=scrollElementNew.innerHTML)
-        selElement(values.R.value,scrollElementNew)
-    
-    instance.scrollTop = -instance.clientHeight / 2 + scrollElementNew.offsetTop;
+    if (scrollElement.innerHTML != scrollElementNew.innerHTML)
+        selElement(values.R.value, scrollElementNew);
+
+    instance.scrollTop =
+        -instance.clientHeight / 2 + scrollElementNew.offsetTop;
 };
 
 let selElement = (e, li) => {
@@ -731,8 +744,8 @@ let drawComercialTable = (instance = instanceComercial) => {
     let base = [];
 
     [
-        1e9, 1e8, 1e7, 1e6, 1e5, 1e4, 1e3, 1e2, 1e1, 1, 1e-1, 1e-2, 1e-3, 1e-4,
-        1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10,
+        1e11, 1e10, 1e9, 1e8, 1e7, 1e6, 1e5, 1e4, 1e3, 1e2, 1e1, 1, 1e-1, 1e-2,
+        1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10,
     ].map((e) => {
         base.push(comercialValues.map((i) => e * i).reverse());
     });

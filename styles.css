@@ -2,209 +2,220 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
 * {
-    margin: 0;
     padding: 0;
+    margin: 0;
+    font-family: montserrat;
 }
 
 body {
-    background: var(--ctp-mocha-base);
-    color: var(--ctp-mocha-text);
-    font-family: montserrat;
-    width: 100dvw;
-    height: 100dvh;
-    overflow: hidden;
-}
-
-div.workspaces {
-    display: flex;
-    width: 100%;
-    height: 100%;
-}
-
-div.workspaces aside {
-    height: 100%;
+    max-width: 100vw;
+    /* max-height: 100vh; */
     background: var(--ctp-mocha-mantle);
-    padding: 0.25em;
+    color: var(--ctp-mocha-text);
 }
 
-div.workspaces aside ul {
-    list-style: none;
-    padding-bottom: 0.2em;
-    border-bottom: 0.2em solid;
-}
-
-div.workspaces aside ul li {
-    padding: 1em 1em;
-    margin: 0.2em 0;
-    text-align: center;
-    border-radius: 1em;
-    cursor: pointer;
-    user-select: none;
-}
-
-div.workspaces aside ul li:hover {
-    background: var(--ctp-mocha-peach);
-    color: var(--ctp-mocha-mantle);
-    transition: 0.15s ease-in;
-}
-
-div.contain {
-    width: 100%;
-    overflow-y: scroll;
-}
-
-/* div.contain:hover {
-    
-} */
-
-div.contain div.space {
+.workspaces {
     display: flex;
-    margin: 2em;
-    padding: 1em;
-    border-radius: 1em;
-    background: rgba(var(--ctp-mocha-overlay0-rgb) / 0.9);
-    justify-content: space-around;
-    align-items: stretch;
-    align-content: stretch;
-    flex-wrap: wrap;
-    transition: 0.2s ease-out;
+    gap: 1em;
 }
 
-div.contain div.space:hover {
-    background: rgba(var(--ctp-mocha-overlay0-rgb) / 0.95);
-    transition: 0.2s ease-in;
-}
-
-div.contain div.space > * {
-    background: rgba(var(--ctp-mocha-overlay1-rgb) / 0.95);
-    padding: 1em;
-    margin: 0.5em;
-    border-radius: 1em;
-    flex-grow: 1;
-}
-
-div.contain div.space > h3 {
-    flex: 0 50%;
-    flex-grow: 0 !important;
-    flex-shrink: 1;
-    flex-basis: 50%;
-    align-self: flex-start;
-    text-align: center;
-}
-
-div.contain div.space div.code {
-    display: flex;
-    /* flex-direction: column; */
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    flex: 2 1 50%;
-}
-
-div.contain div.space div.code div.inputCont {
-    flex: 1 100%;
-    display: flex;
-    flex-wrap: wrap;
-    /* justify-content: space-around; */
-    /* align-items: center; */
-}
-
-div.contain div.space div.code input, .toleranceP {
-    color:  var(--ctp-mocha-crust);
-    font-weight: 800;
-    font-size: 2em;
-    padding:.2em;
-    flex: 100%;
-    text-align: center;
-    background: transparent;
-    border: none !important;
-}
-
-div.contain div.space div.code input:focus {
-    background: transparent;
-    outline: none;
-    border: none !important;
-}
-
-div.contain div.space div.code svg {
-    min-width: 25dvw;
-    min-height: 25dvh;
-    flex: 3 33%;
-}
-
-div.contain div.space div.code div:not(:has(svg)) {
-    flex: 3 10%;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-}
-
-div.contain div.space div.code div.band p {
-    background: var(--ctp-latte-lavender);
-    border-radius: 1em;
-    width: 2em;
+.workspaces aside {
+    background: var(--ctp-mocha-surface1);
+    z-index: 1000;
     padding: 0.2em;
-    font-size: 3em;
-    cursor: pointer;
-    user-select: none;
+    display: flex;
+    flex-direction: column;
+    gap:1.2em;
 }
 
-div.contain div.space div {
-    flex: 2 1 25%;
+.workspaces aside ul {
+    display: flex;
+    flex-direction: column;
 }
 
-div.contain div.space div.code table td.thirdBand {
+.workspaces aside ul li {
+    padding: 1em;
+    border-radius: 1em;
+    text-align: center;
+    font-weight: 800;
+    font-size:1.1em;
+}
+
+.workspaces aside ul li:hover {
+    background: var(--ctp-mocha-peach);
+    color: var(--ctp-mocha-crust);
+    cursor:pointer;
+}
+
+.workspaces .contain {
+    background: var(--ctp-mocha-overlay1);
+    flex: 1;
+    margin: 1em;
+    padding: 1em;
+    border-radius: 1em;
+}
+
+.workspaces .contain .space {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+.workspaces ul {
+    list-style: none;
+}
+
+.workspaces .contain .space h3 {
+    flex: 100%;
+    font-variant: small-caps;
+    text-align: center;
+    font-size: 2em;
+}
+
+.workspaces .contain .space div {
+    flex-grow: 1;
+    background: var(--ctp-mocha-overlay0);
+    padding: 1em;
+    border-radius: 1em;
+    /* max-height: 100dvh; */
+    overflow: scroll;
+}
+
+.workspaces .contain .space div::-webkit-scrollbar {
     display: none;
 }
 
-div.contain div.space div.code.fiveBands table td.thirdBand {
-    display: table-cell;
+/* table */
+
+.workspaces .contain .space div.code {
+    flex: 500px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
 }
 
-div.contain div.space div.code table {
-    width: 100%;
+.workspaces .contain .space div.code table {
     border-spacing: 0;
-    text-align: left;
+    flex: 100%;
+    max-width: 700px;
+    /* border-radius: 1em; */
 }
 
-div.contain div.space div.code table tr p {
-    padding: 1em;
+.workspaces .contain .space div.code table td {
     font-weight: 700;
-    text-shadow: -1px 0 var(--ctp-mocha-mantle), 0 1px var(--ctp-mocha-mantle),
-        1px 0 var(--ctp-mocha-mantle), 0 -1px var(--ctp-mocha-mantle);
+    font-variant: small-caps;
 }
-div.contain div.space div.code table td:not(:first-child) {
+
+.workspaces .contain .space div.code table td:not(:first-child) {
     cursor: pointer;
 }
-div.contain div.space div.code table td.noSelect {
+
+.workspaces .contain .space div.code table td.noSelect {
     cursor: auto;
 }
 
-div.contain div.space div.comercial {
+.workspaces .contain .space div.code table td p {
+    padding: 1em;
+    text-shadow: -1px 0 var(--ctp-mocha-mantle), 0 1px var(--ctp-mocha-mantle),
+        1px 0 var(--ctp-mocha-mantle), 0 -1px var(--ctp-mocha-mantle);
+}
+
+.workspaces .contain .space div.code .inputCont {
+    height: min-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 100%;
+}
+
+.workspaces .contain .space div.code input {
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.workspaces .contain .space div.code input,
+.workspaces .contain .space div.code .toleranceP {
+    font-size: 2em;
+    font-weight: 700;
+    text-align: center;
+    flex: 100%;
+}
+
+.svgContainer {
+    flex-grow: 1;
+    flex: 30%;
+}
+
+.svgContainer svg {
+    width: 100%;
+    height: 15dvh;
+}
+
+.band p {
+    /* padding:1em; */
+    background: var(--ctp-mocha-sapphire);
+    text-align: center;
+    font-size: 2em;
+    font-weight: 700;
+    border-radius: 1em;
+    cursor: pointer;
+}
+
+.band {
+    flex: 2em;
+}
+
+/* Comercial */
+
+.workspaces .contain .space div.comercial {
+    flex: 100px;
     height: 100dvh;
-    overflow-y: scroll;
+    position: relative;
+    align-self: center;
 }
 
-div.contain div.space div.comercial ul {
-    list-style: none;   
-}
-
-div.contain div.space div.comercial li.selected p {
-    background: var(--ctp-mocha-green);
-    color:  var(--ctp-mocha-crust);
-    margin-block: .5em;
-}
-
-div.contain div.space div.comercial ul p {
-    padding:.5em;
+.workspaces .contain .space div.comercial li {
+    padding: 0.3em;
+    border-radius: 0.3em;
+    transition: 0.2s ease-out;
+    font-size: 1em;
     font-weight: 700;
     cursor: pointer;
-    border-radius: 1em;
-    transition:.1s ease-out;
 }
 
-div.contain div.space div.comercial ul p:hover {
-    background: var(--ctp-mocha-lavender);
-    color:  var(--ctp-mocha-crust);
-    transition:.2s ease-in;
+.workspaces .contain .space div.comercial li:hover {
+    background: var(--ctp-mocha-green);
+    transition: 0.2s ease-in;
+    color: var(--ctp-mocha-crust);
+}
+
+.workspaces .contain .space div.comercial li.selected {
+    background: var(--ctp-mocha-sapphire);
+    color: var(--ctp-mocha-crust);
+}
+
+.workspaces .contain .space div.comercial li.selected:hover {
+    background: var(--ctp-mocha-sky);
+}
+
+@media (orientation: portrait) {
+    .workspaces {
+        flex-direction: column;
+    }
+    .workspaces aside {
+        flex-direction: row;
+    }
+    .workspaces aside ul {
+        flex-direction: row;
+    }
+
+    .workspaces .contain .space div.code {
+        justify-content: left;
+    }
+    .workspaces .contain .space div.code table td p {
+        padding: 1em .75em;
+        font-size: .75em;
+    }
 }
